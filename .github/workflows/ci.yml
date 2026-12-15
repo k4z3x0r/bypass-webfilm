@@ -1,11 +1,16 @@
 name: Cinema Pro Audit CI
 
 on:
+  schedule:
+    - cron: "47 21 * * 0"
   push:
     branches: ["main", "master"]
   pull_request:
     branches: ["main", "master"]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   audit:
