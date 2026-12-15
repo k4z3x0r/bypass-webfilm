@@ -3,7 +3,7 @@ const path = require("path");
 const vm = require("vm");
 
 console.log("================================================================");
-console.log("🎬 GRANDMASTER VERIFICATION HARNESS - CINEMA PRO SUITE v5.0.1");
+console.log("🎬 GRANDMASTER VERIFICATION HARNESS - CINEMA PRO SUITE v5.0.2");
 
 console.log("================================================================\n");
 
@@ -283,10 +283,11 @@ function createTopWindowMock(hostname = "rophim1.vip") {
         this.type = opts?.type || "";
       }
     },
-    URL: {
-      createObjectURL: () => { createdBlobUrl = true; return "blob:mock-url"; },
-      revokeObjectURL: () => {}
-    },
+    URL: class extends URL {
+      static createObjectURL() { createdBlobUrl = true; return "blob:mock-url"; }
+      static revokeObjectURL() {}
+    },
+
     localStorage: {
       _store: {},
       setItem(k, v) { this._store[k] = String(v); },
@@ -411,7 +412,31 @@ scriptFiles.forEach(file => {
 
     // Test 2.5: Top-window fetch & XHR stream sniffer + Button clicks (PotPlayer, VLC, Copy, .M3U Download)
     const testStream = "https://storage.cdn.com/stream/index.m3u8";
-    window.fetch(testStream);
+    window.fetch(testStream);
+    // Một thông điệp không tin cậy không được thay đổi nội dung sắp sao chép.
+    const source = {};
+    const originalQuery = document.querySelectorAll;
+    document.querySelectorAll = sel => sel === "iframe" ?
+      [{ contentWindow: source, src: "https://embed.example.org/player" }] : originalQuery(sel);
+    for (const [origin, sender, streamUrl] of [
+      ["https://embed.example.org", {}, "https://media.example.org/other.m3u8"],
+      ["https://elsewhere.example.org", source, "https://media.example.org/other.m3u8"],
+      ["https://embed.example.org", source, "file:///tmp/private.m3u8"],
+      ["https://embed.example.org", source, "https://media.example.org/a.m3u8\nother"],
+      ["https://embed.example.org", source, "https://user:secret@media.example.org/other.m3u8"]
+    ]) {
+      for (const cb of listeners.message) cb({ origin, source: sender, data: { type: "RO_STREAM_FOUND", streamUrl } });
+      document.getElementById("ro-copym3u8-btn").click();
+      if (getCopiedText() !== testStream) throw new Error("Thông điệp không hợp lệ đã đổi nội dung");
+    }
+    for (const streamUrl of ["https://media.example.org/verified.m3u8", testStream]) {
+      for (const cb of listeners.message) cb({ origin: "https://embed.example.org", source,
+        data: { type: "RO_STREAM_FOUND", streamUrl } });
+      document.getElementById("ro-copym3u8-btn").click();
+      if (getCopiedText() !== streamUrl) throw new Error("Không xác nhận được nguồn HTTPS hợp lệ");
+    }
+    document.querySelectorAll = originalQuery;
+
     document.getElementById("ro-potplayer-btn").click();
     const potLaunched = window.location.href === `potplayer://${testStream}`;
     document.getElementById("ro-vlc-btn").click();

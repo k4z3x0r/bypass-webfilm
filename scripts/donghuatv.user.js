@@ -4,7 +4,7 @@
 
 // @namespace    http://tampermonkey.net/
 
-// @version      5.0.1
+// @version      5.0.2
 
 // @description  Chặn quảng cáo DongHuaTV + Sniff luồng M3U8 PotPlayer/VLC + Tua Intro 85s + Anime OLED HDR rực rỡ
 
@@ -75,6 +75,16 @@
   "use strict";
 
 
+
+  function safeMediaUrl(value) {
+    if (typeof value !== "string" || value.length > 16384 || /[\x00-\x20\x7f\\]/.test(value)) return false;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password;
+    } catch (error) {
+      return false;
+    }
+  }
 
   const host = location.hostname || "";
 
@@ -271,7 +281,7 @@
 
     function notifyStream(url) {
 
-      if (!url || typeof url !== "string") return;
+      if (!safeMediaUrl(url)) return;
 
       if (url.includes(".m3u8") || url.includes("master") || url.includes("playlist") || (url.includes(".mp4") && !url.includes("preview"))) {
 
@@ -640,6 +650,17 @@
 
     } else if (event.data && event.data.type === "RO_STREAM_FOUND") {
 
+      if (!event.source || !safeMediaUrl(event.data.streamUrl)) return;
+      const trustedFrame = Array.from(document.querySelectorAll("iframe")).some(frame => {
+        if (frame.contentWindow !== event.source || !frame.src) return false;
+        try {
+          const src = new URL(frame.src);
+          return src.protocol === "https:" && src.origin === event.origin;
+        } catch (error) {
+          return false;
+        }
+      });
+      if (!trustedFrame) return;
       capturedStreamUrl = event.data.streamUrl;
 
       const btn = document.getElementById("ro-potplayer-btn");
@@ -726,7 +747,7 @@
 
   function checkAndCaptureUrl(url) {
 
-    if (!url || typeof url !== "string") return;
+    if (!safeMediaUrl(url)) return;
 
     if (url.includes(".m3u8") || url.includes("master") || url.includes("playlist") || (url.includes(".mp4") && !url.includes("preview"))) {
 
@@ -1315,7 +1336,7 @@
 
     }).catch(() => {
 
-      showToast("Link: " + capturedStreamUrl.slice(0, 40) + "...");
+      showToast("Không thể sao chép. Kiểm tra quyền bộ nhớ tạm của trình duyệt.");
 
     });
 
@@ -1397,7 +1418,7 @@
 
           <span>🎬 DongHuaTV VIP & Cinema Pro Suite</span>
 
-          <span style="font-size: 11px; opacity: 0.7;">v5.0.1</span>
+          <span style="font-size: 11px; opacity: 0.7;">v5.0.2</span>
 
         </div>
 
