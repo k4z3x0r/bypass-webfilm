@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import shutil
+import tempfile
 
 root = Path(__file__).resolve().parents[1]
 readme = (root / "README.md").read_text(encoding="utf-8")
@@ -18,6 +20,28 @@ for name, path in files.items():
     source = path.read_text(encoding="utf-8")
     if re.findall(r"^// @version[ \t]+(\S+)", source, re.M) != [version]:
         raise SystemExit(f"Phiên bản khác README: {name}")
+
+
+    header = source.split("// ==/UserScript==", 1)[0]
+    target = "rophim.user.js" if name == "tampermonkey.user.js" else name
+    for key, value in {"grant": "none", "updateURL": base + target, "downloadURL": base + target,
+                       "homepageURL": "https://github.com/k4z3x0r/bypass-webfilm"}.items():
+        if re.findall(r"^//\s*@" + key + r"[ \t]+(\S+)", header, re.M) != [value]:
+            raise ValueError((name, key))
+    if re.search(r"^//\s*@(require|connect|resource)\b", header, re.M):
+        raise ValueError(f"Quyền hoặc tài nguyên bên ngoài chưa duyệt: {name}")
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    folder = Path(tmp)
+    shutil.copyfile(root / "build_all_scripts.js", folder / "build_all_scripts.js")
+    subprocess.run(["node", "build_all_scripts.js"], cwd=folder, check=True, stdout=subprocess.DEVNULL)
+    if set(files) != {p.name for p in (folder / "scripts").glob("*.user.js")}:
+        raise ValueError("Danh mục khác bản dựng")
+    for path in [*files.values(), root / "src/core.js"]:
+        rebuilt = folder / path.relative_to(root)
+        if rebuilt.read_text(encoding="utf-8") != path.read_text(encoding="utf-8"):
+            raise ValueError(f"Không tái tạo được {path.name}")
 
 
 def check(name):

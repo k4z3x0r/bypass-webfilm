@@ -1,6 +1,7 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- * 🎬 CINEMA PRO SUITE - UNIVERSAL BUILDER & CODE GENERATOR v5.0
+ * 🎬 CINEMA PRO SUITE - UNIVERSAL BUILDER & CODE GENERATOR v5.0.1
+
  * ═══════════════════════════════════════════════════════════════
  * Generates 100% complete, fully implemented, drop-in production
  * userscripts with zero truncation across all 52+ streaming sites
@@ -54,7 +55,6 @@ const SITE_DEFINITIONS = [
     name: "Rophim VIP & Cinema Pro Suite",
     file: "rophim.user.js",
     desc: "Mở khóa VIP 2099 + Vô hạn Coin + Chặn 100% AdBlock/Player Guard + M3U8 Sniffer + 1-Click PotPlayer/VLC + Phím tắt Skip Intro & Anime HDR",
-    version: "5.0",
     isRophim: true,
     domains: [
       "*://rophim1.vip/*", "*://www.rophim1.vip/*",
@@ -82,7 +82,6 @@ const SITE_DEFINITIONS = [
     name: "Motchill VIP & Cinema Pro Suite",
     file: "motchill.user.js",
     desc: "Chặn 100% quảng cáo Motchill + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR",
-    version: "5.0",
     domains: [
       "*://*.phimmotchill.online/*", "*://*.motchill.online/*",
       "*://*.motchilltv.org/*", "*://*.motchilltv.com/*",
@@ -98,7 +97,6 @@ const SITE_DEFINITIONS = [
     name: "NangCuc TV VIP & Cinema Pro Suite",
     file: "nangcuc.user.js",
     desc: "Diệt sạch quảng cáo Nắng Cực TV + Tóm link M3U8 mở PotPlayer/VLC + Skip Intro 85s + Bật Anime OLED HDR & Chế độ Rạp phim",
-    version: "5.0",
     domains: [
       "*://*.nangcuc.tv/*", "*://*.nangcuc.net/*",
       "*://*.nangcuc.cc/*", "*://*.nangcuctv.cc/*",
@@ -111,7 +109,6 @@ const SITE_DEFINITIONS = [
     name: "AnimeVietsub VIP & Cinema Pro Suite",
     file: "animevietsub.user.js",
     desc: "Chặn 100% quảng cáo & Popup AnimeVietsub + Sniff luồng M3U8 PotPlayer/VLC + Bỏ qua Intro bài hát 85s + Bộ lọc Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
       "*://*.animevietsub.moe/*", "*://*.animevietsub.link/*",
       "*://*.animevietsub.global/*", "*://*.animevietsub.net/*",
@@ -124,7 +121,6 @@ const SITE_DEFINITIONS = [
     name: "SubNhanh VIP & Cinema Pro Suite",
     file: "subnhanh.user.js",
     desc: "Chặn quảng cáo SubNhanh + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Phím tắt Skip Intro & Cinema Mode",
-    version: "5.0",
     domains: [
       "*://*.subnhanh.org/*", "*://*.subnhanh.com/*",
       "*://*.subnhanh.vip/*", "*://*.subnhanh.online/*",
@@ -138,7 +134,6 @@ const SITE_DEFINITIONS = [
     name: "PhimMoi & PhimMoiChill VIP & Cinema Pro Suite",
     file: "phimmoi.user.js",
     desc: "Chặn 100% quảng cáo PhimMoi/PhimMoiChill + Khắc chế Stream Guard + Bắt link M3U8 PotPlayer/VLC + Phím tắt Skip Intro & Cinema Mode",
-    version: "5.0",
     domains: [
       "*://*.phimmoiyyy.net/*", "*://*.phimmoichill.net/*",
       "*://*.phimmoichill.tv/*", "*://*.phimmoichilla.net/*",
@@ -153,7 +148,6 @@ const SITE_DEFINITIONS = [
     name: "HoatHinh3D VIP & Cinema Pro Suite",
     file: "hoathinh3d.user.js",
     desc: "Chặn sạch quảng cáo Hoạt Hình 3D Trung Quốc + Bắt link M3U8 PotPlayer/VLC + Tua Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
       "*://*.hoathinh3d.biz/*", "*://*.hoathinh3d.com/*",
       "*://*.hoathinh3d.site/*", "*://*.hoathinh3d.vip/*",
@@ -167,7 +161,6 @@ const SITE_DEFINITIONS = [
     name: "DongPhim VIP & Cinema Pro Suite",
     file: "dongphim.user.js",
     desc: "Chặn quảng cáo Động Phim + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s + Tăng cường màu sắc HDR & Chế độ Rạp phim",
-    version: "5.0",
     domains: [
       "*://*.dongphim.net/*", "*://*.dongphym.net/*",
       "*://*.dongphim.cc/*", "*://*.dongphym.org/*",
@@ -181,7 +174,6 @@ const SITE_DEFINITIONS = [
     name: "TVHay Thuyết Minh VIP & Cinema Pro Suite",
     file: "tvhay.user.js",
     desc: "Chặn quảng cáo TVHay Thuyết Minh + Tóm link M3U8 PotPlayer/VLC + Phím tắt Skip Intro & Anime HDR",
-    version: "5.0",
     domains: [
       "*://*.tvhay.site/*", "*://*.tvhay.org/*",
       "*://*.tvhay.co/*", "*://*.tvhay.cc/*",
@@ -195,7 +187,6 @@ const SITE_DEFINITIONS = [
     name: "AnimeHay & VuiGhe VIP & Cinema Pro Suite",
     file: "animehay.user.js",
     desc: "Diệt sạch quảng cáo AnimeHay & VuiGhe + Sniff M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
       "*://*.animehay.tv/*", "*://*.animehay.live/*",
       "*://*.animehay.site/*", "*://*.animehay.io/*",
@@ -210,7 +201,6 @@ const SITE_DEFINITIONS = [
     name: "BiluTV VIP & Cinema Pro Suite",
     file: "bilutv.user.js",
     desc: "Chặn quảng cáo BiluTV + Diệt Stream Guard + Bắt link M3U8 PotPlayer/VLC + Phím tắt Skip Intro & Cinema Mode",
-    version: "5.0",
     domains: [
       "*://*.bilutv.live/*", "*://*.bilutva.com/*",
       "*://*.bilutv.link/*", "*://*.bilutv.net/*",
@@ -224,7 +214,6 @@ const SITE_DEFINITIONS = [
     name: "Phim1080 VIP & Cinema Pro Suite",
     file: "phim1080.user.js",
     desc: "Chặn sạch banner quảng cáo Phim1080 + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Chế độ Rạp phim",
-    version: "5.0",
     domains: [
       "*://*.phim1080z.org/*", "*://*.phim1080.net/*",
       "*://*.phim1080.me/*", "*://*.phim1080.vip/*",
@@ -237,7 +226,6 @@ const SITE_DEFINITIONS = [
     name: "XemPhim VIP & Cinema Pro Suite",
     file: "xemphim.user.js",
     desc: "Chặn quảng cáo XemPhim + M3U8 Stream Sniffer cho PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR",
-    version: "5.0",
     domains: [
       "*://*.xemphim.tv/*", "*://*.xemphim.in/*",
       "*://*.xemphim.club/*", "*://*.xemphim.fun/*",
@@ -251,7 +239,6 @@ const SITE_DEFINITIONS = [
     name: "Anime47 VIP & Cinema Pro Suite",
     file: "anime47.user.js",
     desc: "Diệt sạch quảng cáo Anime47 + Sniff link M3U8 PotPlayer/VLC + Tua Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
       "*://*.anime47.net/*", "*://*.anime47.com/*",
       "*://*.anime47.tv/*", "*://*.anime47.top/*",
@@ -264,7 +251,6 @@ const SITE_DEFINITIONS = [
     name: "OPhim & KKPhim VIP & Cinema Pro Suite",
     file: "ophim.user.js",
     desc: "Chặn quảng cáo OPhim/KKPhim + Khắc chế Stream Guard + Bắt link M3U8 PotPlayer/VLC + Phím tắt Cinema Pro",
-    version: "5.0",
     domains: [
       "*://*.ophim.cc/*", "*://*.ophim.live/*",
       "*://*.kkphim.com/*", "*://*.ophim1.com/*",
@@ -277,7 +263,6 @@ const SITE_DEFINITIONS = [
     name: "BiPhim & PhimChill VIP & Cinema Pro Suite",
     file: "biphim.user.js",
     desc: "Chặn quảng cáo BiPhim/PhimChill + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s + Chế độ Rạp phim",
-    version: "5.0",
     domains: [
       "*://*.biphim.net/*", "*://*.biphim.co/*",
       "*://*.phimchill.tv/*", "*://*.phimchill.net/*"
@@ -289,7 +274,6 @@ const SITE_DEFINITIONS = [
     name: "DongHuaTV VIP & Cinema Pro Suite",
     file: "donghuatv.user.js",
     desc: "Chặn quảng cáo DongHuaTV + Sniff luồng M3U8 PotPlayer/VLC + Tua Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
       "*://*.donghuatv.com/*", "*://*.donghua.tv/*",
       "*://*.donghuatv.net/*", "*://*.donghuatv.top/*"
@@ -301,7 +285,6 @@ const SITE_DEFINITIONS = [
     name: "MotPhim VIP & Cinema Pro Suite",
     file: "motphim.user.js",
     desc: "Chặn 100% quảng cáo Mọt Phim + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Bộ lọc Anime OLED HDR",
-    version: "5.0",
     domains: [
       "*://*.motphim.to/*", "*://*.motphimtv.me/*",
       "*://*.motphimtv.top/*", "*://*.motphim.net/*"
@@ -313,7 +296,6 @@ const SITE_DEFINITIONS = [
     name: "MePhim VIP & Cinema Pro Suite",
     file: "mephim.user.js",
     desc: "Diệt sạch quảng cáo Mê Phim TV + M3U8 Stream Sniffer PotPlayer/VLC + Tua Intro 85s + Chế độ Rạp phim",
-    version: "5.0",
     domains: [
       "*://*.mephimtv.com/*", "*://*.mephim.net/*",
       "*://*.mephim.tv/*"
@@ -325,7 +307,6 @@ const SITE_DEFINITIONS = [
     name: "GhienPhim VIP & Cinema Pro Suite",
     file: "ghienphim.user.js",
     desc: "Chặn quảng cáo Ghiền Phim + Bắt link M3U8 mở PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR",
-    version: "5.0",
     domains: [
       "*://*.ghienphim.net/*", "*://*.ghienphim.tv/*",
       "*://*.ghienphim.org/*"
@@ -337,7 +318,6 @@ const SITE_DEFINITIONS = [
     name: "FullPhim VIP & Cinema Pro Suite",
     file: "fullphim.user.js",
     desc: "Chặn sạch banner quảng cáo FullPhim + Sniff luồng M3U8 PotPlayer/VLC + Skip Intro 85s + Cinema Theater Mode",
-    version: "5.0",
     domains: [
       "*://*.fullphim.net/*", "*://*.fullphim.tv/*",
       "*://*.fullphim.org/*"
@@ -349,7 +329,6 @@ const SITE_DEFINITIONS = [
     name: "PhimHay VIP & Cinema Pro Suite",
     file: "phimhay.user.js",
     desc: "Diệt quảng cáo PhimHay.co + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
       "*://*.phimhay.co/*", "*://*.phimhay.net/*",
       "*://*.phimhay.tv/*"
@@ -361,7 +340,6 @@ const SITE_DEFINITIONS = [
     name: "VuiGhe VIP & Cinema Pro Suite",
     file: "vuighe.user.js",
     desc: "Chặn 100% quảng cáo VuiGhe Anime + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: ["*://*.vuighe.net/*", "*://*.vuighe3.com/*", "*://*.vuighe.com/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .ah-ads, #box-ads, .ah-banner`
   },
@@ -370,7 +348,6 @@ const SITE_DEFINITIONS = [
     name: "AnimeTVN VIP & Cinema Pro Suite",
     file: "animetvn.user.js",
     desc: "Chặn quảng cáo AnimeTVN + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR",
-    version: "5.0",
     domains: ["*://*.animetvn.com/*", "*://*.animetvn.tv/*", "*://*.animetvn.net/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .atvn-ads`
   },
@@ -379,7 +356,6 @@ const SITE_DEFINITIONS = [
     name: "HoatHinh KungFu VIP & Cinema Pro Suite",
     file: "hhkungfu.user.js",
     desc: "Diệt sạch quảng cáo Hoạt Hình Kungfu Donghua 3D + Sniff M3U8 PotPlayer/VLC + Tua Intro 85s + Anime OLED HDR",
-    version: "5.0",
     domains: ["*://*.hhkungfu.tv/*", "*://*.hhkungfu.com/*", "*://*.hhkungfu.net/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .hhkf-ads`
   },
@@ -388,7 +364,6 @@ const SITE_DEFINITIONS = [
     name: "HoatHinh Panda VIP & Cinema Pro Suite",
     file: "hhpanda.user.js",
     desc: "Chặn quảng cáo Hoạt Hình Panda Donghua 3D + Tóm link M3U8 PotPlayer/VLC + Tua Intro 85s + OLED HDR",
-    version: "5.0",
     domains: ["*://*.hhpanda.com/*", "*://*.hhpanda.tv/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .hhpanda-ads`
   },
@@ -397,7 +372,6 @@ const SITE_DEFINITIONS = [
     name: "VietSubTV VIP & Cinema Pro Suite",
     file: "vietsubtv.user.js",
     desc: "Chặn sạch banner quảng cáo VietSubTV + Sniff M3U8 PotPlayer/VLC + Skip Intro 85s + Chế độ Rạp phim",
-    version: "5.0",
     domains: ["*://*.vietsubtv.org/*", "*://*.vietsubtv.com/*", "*://*.vietsubtv.net/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .vst-ads`
   },
@@ -406,7 +380,6 @@ const SITE_DEFINITIONS = [
     name: "Phim247 VIP & Cinema Pro Suite",
     file: "phim247.user.js",
     desc: "Chặn 100% quảng cáo Phim247 + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR",
-    version: "5.0",
     domains: ["*://*.phim247.tv/*", "*://*.phim247.vip/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .p247-ads`
   },
@@ -415,7 +388,6 @@ const SITE_DEFINITIONS = [
     name: "PhimHD VIP & Cinema Pro Suite",
     file: "phimhd.user.js",
     desc: "Diệt quảng cáo PhimHD.com + Sniff luồng M3U8 PotPlayer/VLC + Skip Intro 85s + Cinema Theater Mode",
-    version: "5.0",
     domains: ["*://*.phimhd.com/*", "*://*.phimhd.tv/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .phd-ads`
   },
@@ -424,7 +396,6 @@ const SITE_DEFINITIONS = [
     name: "PhimBatHu VIP & Cinema Pro Suite",
     file: "phimbathu.user.js",
     desc: "Chặn quảng cáo Phim Bất Hủ + Tóm link M3U8 PotPlayer/VLC + Tua Intro 85s + OLED HDR",
-    version: "5.0",
     domains: ["*://*.phimbathu.com/*", "*://*.phimbathu.net/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .pbh-ads`
   },
@@ -433,7 +404,6 @@ const SITE_DEFINITIONS = [
     name: "PhimVang VIP & Cinema Pro Suite",
     file: "phimvang.user.js",
     desc: "Chặn sạch banner quảng cáo Phim Vàng + M3U8 Stream Sniffer PotPlayer/VLC + Skip Intro 85s + Rạp phim",
-    version: "5.0",
     domains: ["*://*.phimvang.com/*", "*://*.phimvang.tv/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .pv-ads`
   },
@@ -442,7 +412,6 @@ const SITE_DEFINITIONS = [
     name: "BanhTV VIP & Cinema Pro Suite",
     file: "banhtv.user.js",
     desc: "Chặn quảng cáo Bánh TV + Sniff M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: ["*://*.banhtv.net/*", "*://*.banhtv.cc/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .btv-ads`
   },
@@ -451,7 +420,6 @@ const SITE_DEFINITIONS = [
     name: "HDOnline VIP & Cinema Pro Suite",
     file: "hdonline.user.js",
     desc: "Chặn 100% quảng cáo HDOnline + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s + Cinema Mode",
-    version: "5.0",
     domains: ["*://*.hdonline.co/*", "*://*.hdonline.tv/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .hdo-ads`
   },
@@ -460,7 +428,6 @@ const SITE_DEFINITIONS = [
     name: "ChillHay VIP & Cinema Pro Suite",
     file: "chillhay.user.js",
     desc: "Diệt sạch quảng cáo ChillHay + Sniff luồng M3U8 PotPlayer/VLC + Skip Intro 85s + OLED HDR",
-    version: "5.0",
     domains: ["*://*.chillhay.com/*", "*://*.chillhay.tv/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .chay-ads`
   },
@@ -469,7 +436,6 @@ const SITE_DEFINITIONS = [
     name: "XemPhimPlus VIP & Cinema Pro Suite",
     file: "xemphimplus.user.js",
     desc: "Chặn quảng cáo XemPhimPlus + Tóm link M3U8 PotPlayer/VLC + Tua Intro 85s + Chế độ Rạp phim",
-    version: "5.0",
     domains: ["*://*.xemphimplus.net/*"],
     siteCss: `.ad-container, .ads-holder, div[id*="ad-"], div[class*="banner-ads"], div[id*="catfish"], .ads-wrapper, #chancoc, .modal-adblock, .xpp-ads`
   },
@@ -478,7 +444,6 @@ const SITE_DEFINITIONS = [
     name: "TopSub VIP & Cinema Pro Suite",
     file: "topsub.user.js",
     desc: "Chặn 100% quảng cáo TopSub Vietsub + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Phím tắt Skip Intro 85s & Anime HDR",
-    version: "5.0",
     domains: [
       "*://*.topsub.org/*", "*://*.topsub.net/*", "*://*.topsub.tv/*", "*://*.topsub.site/*"
     ],
@@ -489,7 +454,6 @@ const SITE_DEFINITIONS = [
     name: "SSPhim VIP & Cinema Pro Suite",
     file: "ssphim.user.js",
     desc: "Chặn sạch quảng cáo SSPhim + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR rực rỡ & Chế độ Rạp phim",
-    version: "5.0",
     domains: [
       "*://*.ssphim.net/*", "*://*.ssphim.tv/*", "*://*.ssphim.org/*", "*://*.ssphim.cc/*"
     ],
@@ -501,7 +465,6 @@ const SITE_DEFINITIONS = [
     name: "PhimChill VIP & Cinema Pro Suite",
     file: "phimchill.user.js",
     desc: "Chặn 100% quảng cáo PhimChill + Sniff link M3U8 PotPlayer/VLC + Bỏ qua Intro 85s + Chế độ rạp phim Cinema Mode & Anime OLED HDR",
-    version: "5.0",
     domains: [
           "*://*.phimchill.net/*",
           "*://*.phimchill.tv/*",
@@ -516,7 +479,6 @@ const SITE_DEFINITIONS = [
     name: "LuotPhim VIP & Cinema Pro Suite",
     file: "luotphim.user.js",
     desc: "Diệt sạch quảng cáo Lướt Phim + Vô hiệu hóa Stream Guard + Bắt luồng M3U8 PotPlayer/VLC + Tua nhanh Intro & Anime HDR",
-    version: "5.0",
     domains: [
           "*://*.luotphim.net/*",
           "*://*.luotphim.tv/*",
@@ -531,7 +493,6 @@ const SITE_DEFINITIONS = [
     name: "PhimNhanh VIP & Cinema Pro Suite",
     file: "phimnhanh.user.js",
     desc: "Chặn quảng cáo PhimNhanh + Tóm link M3U8 phát PotPlayer/VLC + Skip Intro 85s + Bộ lọc Anime OLED HDR & VIP Hub",
-    version: "5.0",
     domains: [
           "*://*.phimnhanh.tv/*",
           "*://*.phimnhanh.net/*",
@@ -546,7 +507,6 @@ const SITE_DEFINITIONS = [
     name: "HayGhe VIP & Cinema Pro Suite",
     file: "hayghe.user.js",
     desc: "Chặn 100% quảng cáo Hay Ghê + Mở khóa Stream Guard + Sniff M3U8 PotPlayer/VLC + Phím tắt Tua 5s & Rạp phim",
-    version: "5.0",
     domains: [
           "*://*.hayghe.tv/*",
           "*://*.hayghe.net/*",
@@ -561,7 +521,6 @@ const SITE_DEFINITIONS = [
     name: "PhimKo VIP & Cinema Pro Suite",
     file: "phimko.user.js",
     desc: "Chặn quảng cáo Phim Kô + Vô hiệu hóa bảo vệ Player + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s & Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.phimko.net/*",
           "*://*.phimko.com/*",
@@ -575,7 +534,6 @@ const SITE_DEFINITIONS = [
     name: "CuongPhim VIP & Cinema Pro Suite",
     file: "cuongphim.user.js",
     desc: "Diệt sạch popup Cuồng Phim + Sniff luồng M3U8 PotPlayer/VLC + Phím tắt Skip Intro 85s & Anime OLED HDR",
-    version: "5.0",
     domains: [
           "*://*.cuongphim.com/*",
           "*://*.cuongphim.net/*",
@@ -589,7 +547,6 @@ const SITE_DEFINITIONS = [
     name: "BongNgo TV VIP & Cinema Pro Suite",
     file: "bongngo.user.js",
     desc: "Chặn 100% quảng cáo Bỏng Ngô TV + Tóm link M3U8 PotPlayer/VLC + Bỏ qua Intro 85s + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.bongngo.tv/*",
           "*://*.bongngo.net/*",
@@ -603,7 +560,6 @@ const SITE_DEFINITIONS = [
     name: "KhoAnime VIP & Cinema Pro Suite",
     file: "khoanime.user.js",
     desc: "Chặn 100% quảng cáo Kho Anime + Bắt M3U8 PotPlayer/VLC + Tua bài hát Intro 85s + Bộ lọc Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
           "*://*.khoanime.tv/*",
           "*://*.khoanime.net/*",
@@ -617,7 +573,6 @@ const SITE_DEFINITIONS = [
     name: "AnimeMoi VIP & Cinema Pro Suite",
     file: "animemoi.user.js",
     desc: "Chặn quảng cáo Anime Mới + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s & Anime HDR",
-    version: "5.0",
     domains: [
           "*://*.animemoi.com/*",
           "*://*.animemoi.net/*",
@@ -631,7 +586,6 @@ const SITE_DEFINITIONS = [
     name: "AnimeChill VIP & Cinema Pro Suite",
     file: "animechill.user.js",
     desc: "Diệt sạch popup AnimeChill + Sniff luồng M3U8 PotPlayer/VLC + Tua Intro bài hát 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
           "*://*.animechill.net/*",
           "*://*.animechill.tv/*",
@@ -645,7 +599,6 @@ const SITE_DEFINITIONS = [
     name: "VietAnime VIP & Cinema Pro Suite",
     file: "vietanime.user.js",
     desc: "Chặn 100% quảng cáo Việt Anime + Bắt M3U8 PotPlayer/VLC + Tua Intro 85s + Bộ lọc Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
           "*://*.vietanime.net/*",
           "*://*.vietanime.tv/*",
@@ -659,7 +612,6 @@ const SITE_DEFINITIONS = [
     name: "XomPhim VIP & Cinema Pro Suite",
     file: "xomphim.user.js",
     desc: "Chặn quảng cáo Xóm Phim + Tóm link M3U8 PotPlayer/VLC + Phím tắt Tua 5s/Skip Intro + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.xomphim.tv/*",
           "*://*.xomphim.net/*",
@@ -673,7 +625,6 @@ const SITE_DEFINITIONS = [
     name: "PhimBom VIP & Cinema Pro Suite",
     file: "phimbom.user.js",
     desc: "Chặn quảng cáo Phim Bom + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Phím tắt Tua 5s & Skip Intro 85s",
-    version: "5.0",
     domains: [
           "*://*.phimbom.tv/*",
           "*://*.phimbom.net/*",
@@ -687,7 +638,6 @@ const SITE_DEFINITIONS = [
     name: "TVZing & ZingTV VIP & Cinema Pro Suite",
     file: "tvzing.user.js",
     desc: "Chặn 100% quảng cáo TVZing + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.tvzing.net/*",
           "*://*.tvzing.tv/*",
@@ -701,7 +651,6 @@ const SITE_DEFINITIONS = [
     name: "PhimChieuRap VIP & Cinema Pro Suite",
     file: "phimchieurap.user.js",
     desc: "Chặn 100% quảng cáo Phim Chiếu Rạp + Bắt M3U8 PotPlayer/VLC + Tua 5s/Skip Intro 85s + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.phimchieurap.tv/*",
           "*://*.phimchieurap.net/*",
@@ -716,7 +665,6 @@ const SITE_DEFINITIONS = [
     name: "FimFast VIP & Cinema Pro Suite",
     file: "fimfast.user.js",
     desc: "Chặn 100% quảng cáo FimFast + Sniff M3U8 PotPlayer/VLC + Bỏ qua Intro 85s + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.fimfast.com/*",
           "*://*.fimfast.tv/*",
@@ -730,7 +678,6 @@ const SITE_DEFINITIONS = [
     name: "HDViet VIP & Cinema Pro Suite",
     file: "hdviet.user.js",
     desc: "Mở khóa VIP HDViet + Diệt sạch popup & banner quảng cáo + Sniff link M3U8 PotPlayer/VLC + Skip Intro 85s",
-    version: "5.0",
     domains: [
           "*://*.hdviet.com/*",
           "*://movies.hdviet.com/*",
@@ -744,7 +691,6 @@ const SITE_DEFINITIONS = [
     name: "PhimPlay VIP & Cinema Pro Suite",
     file: "phimplay.user.js",
     desc: "Chặn 100% quảng cáo PhimPlay + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Phím tắt Tua 5s & Rạp phim",
-    version: "5.0",
     domains: [
           "*://*.phimplay.net/*",
           "*://*.phimplay.tv/*",
@@ -758,7 +704,6 @@ const SITE_DEFINITIONS = [
     name: "PhimGi VIP & Cinema Pro Suite",
     file: "phimgi.user.js",
     desc: "Diệt sạch quảng cáo Phim Gì + Sniff luồng M3U8 PotPlayer/VLC + Tua bài hát Intro 85s + Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
           "*://*.phimgi.net/*",
           "*://*.phimgi.tv/*",
@@ -772,7 +717,6 @@ const SITE_DEFINITIONS = [
     name: "KPhim VIP & Cinema Pro Suite",
     file: "kphim.user.js",
     desc: "Chặn quảng cáo KPhim Phim Hàn Quốc + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.kphim.tv/*",
           "*://*.kphim.net/*",
@@ -786,7 +730,6 @@ const SITE_DEFINITIONS = [
     name: "AnimeZ VIP & Cinema Pro Suite",
     file: "animez.user.js",
     desc: "Chặn 100% quảng cáo AnimeZ + Bắt M3U8 PotPlayer/VLC + Tua Intro bài hát 85s + Bộ lọc Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
           "*://*.animez.tv/*",
           "*://*.animez.net/*",
@@ -800,7 +743,6 @@ const SITE_DEFINITIONS = [
     name: "PhimHub VIP & Cinema Pro Suite",
     file: "phimhub.user.js",
     desc: "Chặn sạch popup PhimHub + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s",
-    version: "5.0",
     domains: [
           "*://*.phimhub.tv/*",
           "*://*.phimhub.net/*",
@@ -814,7 +756,6 @@ const SITE_DEFINITIONS = [
     name: "PhimVietsub VIP & Cinema Pro Suite",
     file: "phimvietsub.user.js",
     desc: "Chặn 100% quảng cáo PhimVietsub + Sniff luồng M3U8 PotPlayer/VLC + Phím tắt Tua 5s/Skip Intro + Rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.phimvietsub.org/*",
           "*://*.phimvietsub.net/*",
@@ -828,7 +769,6 @@ const SITE_DEFINITIONS = [
     name: "MotAnime VIP & Cinema Pro Suite",
     file: "motanime.user.js",
     desc: "Chặn quảng cáo Mọt Anime + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Tua bài hát Intro 85s & Anime HDR",
-    version: "5.0",
     domains: [
           "*://*.motanime.tv/*",
           "*://*.motanime.net/*",
@@ -842,7 +782,6 @@ const SITE_DEFINITIONS = [
     name: "KuroAnime VIP & Cinema Pro Suite",
     file: "kuroanime.user.js",
     desc: "Diệt sạch popup KuroAnime + Bắt M3U8 PotPlayer/VLC + Tua Intro 85s + Bộ lọc Anime OLED HDR rực rỡ",
-    version: "5.0",
     domains: [
           "*://*.kuroanime.net/*",
           "*://*.kuroanime.tv/*",
@@ -856,7 +795,6 @@ const SITE_DEFINITIONS = [
     name: "GhienAnime VIP & Cinema Pro Suite",
     file: "ghienanime.user.js",
     desc: "Chặn 100% quảng cáo Ghiền Anime + Sniff M3U8 PotPlayer/VLC + Tua nhanh Intro 85s + Anime OLED HDR",
-    version: "5.0",
     domains: [
           "*://*.ghienanime.net/*",
           "*://*.ghienanime.tv/*",
@@ -870,7 +808,6 @@ const SITE_DEFINITIONS = [
     name: "WibuVN VIP & Cinema Pro Suite",
     file: "wibuvn.user.js",
     desc: "Chặn quảng cáo WibuVN + Sniff luồng M3U8 PotPlayer/VLC + Bỏ qua Intro 85s + Bộ lọc Anime OLED HDR & VIP Hub",
-    version: "5.0",
     domains: [
           "*://*.wibu.tv/*",
           "*://*.wibuvn.net/*",
@@ -884,7 +821,6 @@ const SITE_DEFINITIONS = [
     name: "DauDauPhim VIP & Cinema Pro Suite",
     file: "daudauphim.user.js",
     desc: "Chặn 100% quảng cáo Đầu Đậu Phim + Tóm link M3U8 PotPlayer/VLC + Skip Intro 85s + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.daudau.tv/*",
           "*://*.daudauphim.com/*",
@@ -898,7 +834,6 @@ const SITE_DEFINITIONS = [
     name: "PhimBo VIP & Cinema Pro Suite",
     file: "phimbo.user.js",
     desc: "Chặn quảng cáo Phim Bộ + Tóm link M3U8 PotPlayer/VLC + Bỏ qua Intro 85s + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.phimbo.net/*",
           "*://*.phimbo.tv/*",
@@ -912,7 +847,6 @@ const SITE_DEFINITIONS = [
     name: "PhimLe VIP & Cinema Pro Suite",
     file: "phimle.user.js",
     desc: "Chặn 100% quảng cáo Phim Lẻ + Bắt M3U8 PotPlayer/VLC + Phím tắt Tua 5s/Skip Intro + Chế độ rạp phim Cinema Mode",
-    version: "5.0",
     domains: [
           "*://*.phimle.tv/*",
           "*://*.phimle.net/*",
@@ -926,7 +860,6 @@ const SITE_DEFINITIONS = [
     name: "Bstation & Bilibili VN VIP & Cinema Pro Suite",
     file: "bstation.user.js",
     desc: "Tối ưu trải nghiệm Bstation/Bilibili VN + Phím tắt tua 5s/Skip Intro 85s + Anime OLED HDR rực rỡ & Tải luồng video",
-    version: "5.0",
     domains: [
           "*://*.bilibili.tv/*",
           "*://*.bilibili.com/*",
@@ -949,7 +882,8 @@ function generateUserscriptCode(site, isMasterAllInOne = false) {
   const scriptDesc = isMasterAllInOne
     ? "Bản Master Gộp Tất Cả Trong Một: Mở khóa VIP + Vô hạn Coin + Chặn 100% AdBlock/Stream Guard + M3U8 Sniffer + 1-Click PotPlayer/VLC + Phím tắt Tua 5s/Intro 85s/Volume & Anime HDR trên hơn 68+ website phim, anime, hoạt hình 3D Việt Nam!"
     : site.desc;
-  const scriptVersion = "5.0";
+  const scriptVersion = "5.0.1";
+
   const enableRophimVip = isMasterAllInOne || Boolean(site.isRophim);
 
   return `// ==UserScript==
@@ -964,9 +898,12 @@ ${matchHeaders}
 // @grant        none
 // @license      MIT
 // @icon         https://rophim1.vip/apple-icon.png
-// @homepageURL  https://github.com/ekaznyra/bypass-webfilm
-// @downloadURL  https://raw.githubusercontent.com/ekaznyra/bypass-webfilm/main/scripts/${fileName}
-// @updateURL    https://raw.githubusercontent.com/ekaznyra/bypass-webfilm/main/scripts/${fileName}
+// @homepageURL  https://github.com/k4z3x0r/bypass-webfilm
+
+// @downloadURL  https://raw.githubusercontent.com/k4z3x0r/bypass-webfilm/main/scripts/${fileName}
+
+// @updateURL    https://raw.githubusercontent.com/k4z3x0r/bypass-webfilm/main/scripts/${fileName}
+
 // ==/UserScript==
 
 (function () {
@@ -1039,7 +976,9 @@ ${matchHeaders}
     } catch (e) {}
 
     // Auto-skip video pre-roll ad in player iframe
-    setInterval(() => {
+    setInterval(() => {
+      if (document.hidden) return;
+
       const video = document.querySelector("video");
       const adNotice = document.querySelector(
         ".jw-ad-notice, .jw-ad-countdown, .ad-showing, .video-ads, .ad-interrupting, [class*='ad-countdown']"
@@ -1072,13 +1011,22 @@ ${matchHeaders}
       if (!url || typeof url !== "string") return;
       if (url.includes(".m3u8") || url.includes("master") || url.includes("playlist") || (url.includes(".mp4") && !url.includes("preview"))) {
         try {
-          window.parent.postMessage({ type: "RO_STREAM_FOUND", streamUrl: url }, "*");
+          if (!document.referrer || window.parent === window) return;
+          const parentUrl = new URL(document.referrer);
+          const allowedParents = ${JSON.stringify([...new Set((isMasterAllInOne ? SITE_DEFINITIONS : [site]).flatMap(item => item.domains).map(pattern => pattern.split("/")[2]))])};
+          if (parentUrl.protocol !== "https:" || parentUrl.port || !allowedParents.some(pattern =>
+            pattern.startsWith("*.") ? parentUrl.hostname === pattern.slice(2) ||
+              parentUrl.hostname.endsWith(pattern.slice(1)) : parentUrl.hostname === pattern)) return;
+          window.parent.postMessage({ type: "RO_STREAM_FOUND", streamUrl: url }, parentUrl.origin);
+
         } catch (e) {}
       }
     }
 
     // Sniff DOM video element src
-    setInterval(() => {
+    setInterval(() => {
+      if (document.hidden) return;
+
       const v = document.querySelector("video");
       if (v) {
         if (v.currentSrc) notifyStream(v.currentSrc);
@@ -1221,7 +1169,6 @@ ${matchHeaders}
           url.includes("youtube.com") ||
           url.includes("youtu.be");
         if (!isSafe) {
-          console.log("[Cinema Pro] Đã chặn popup quảng cáo:", url);
           return null;
         }
       }
@@ -1252,7 +1199,6 @@ ${matchHeaders}
       } catch (err) {}
     } else if (event.data && event.data.type === "RO_STREAM_FOUND") {
       capturedStreamUrl = event.data.streamUrl;
-      console.log("%c🎬 [Cinema Pro Sniffer] Stream luồng:", "color: #51f085;", capturedStreamUrl);
       const btn = document.getElementById("ro-potplayer-btn");
       if (btn) {
         btn.style.borderColor = "#51f085";
@@ -1307,7 +1253,9 @@ ${matchHeaders}
   }
 
   // Sniff video tag in top window
-  setInterval(() => {
+  setInterval(() => {
+    if (document.hidden) return;
+
     const v = document.querySelector("video");
     if (v) {
       if (v.currentSrc) checkAndCaptureUrl(v.currentSrc);

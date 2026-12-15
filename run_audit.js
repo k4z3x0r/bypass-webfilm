@@ -3,7 +3,8 @@ const path = require("path");
 const vm = require("vm");
 
 console.log("================================================================");
-console.log("🎬 GRANDMASTER VERIFICATION HARNESS - CINEMA PRO SUITE v5.0");
+console.log("🎬 GRANDMASTER VERIFICATION HARNESS - CINEMA PRO SUITE v5.0.1");
+
 console.log("================================================================\n");
 
 const SCRIPT_DIR = path.join(__dirname, "scripts");
@@ -62,7 +63,8 @@ scriptFiles.forEach(file => {
 
   // Download & Update URL
   if (file !== "tampermonkey.user.js") {
-    const expectedUrl = `https://raw.githubusercontent.com/ekaznyra/bypass-webfilm/main/scripts/${file}`;
+    const expectedUrl = `https://raw.githubusercontent.com/k4z3x0r/bypass-webfilm/main/scripts/${file}`;
+
     const hasDownload = content.includes(`@downloadURL  ${expectedUrl}`);
     const hasUpdate = content.includes(`@updateURL    ${expectedUrl}`);
     report(`${file}: Correct Raw DownloadURL`, hasDownload, `Missing ${expectedUrl}`);
@@ -503,7 +505,8 @@ function createIframeMock() {
     top: { postMessage: () => {} },
     self: null,
     parent: {
-      postMessage: (data) => { postedMessage = data; }
+      postMessage: (data, target) => { postedMessage = { data, target }; }
+
     },
     location: {
       hostname: "embed.streamc.xyz",
@@ -551,6 +554,7 @@ scriptFiles.forEach(file => {
   const { window, document, listeners, intervals, mockVideo, getPosted, getSkipClicked } = createIframeMock();
 
   const ctx = vm.createContext({
+    URL,
     window,
     document,
     location: window.location,
@@ -592,12 +596,20 @@ scriptFiles.forEach(file => {
     const pauseGuardActive = pauseCode.includes("guard") || pauseCode.includes("stopPlayback");
     report(`${file}: HTMLMediaElement.prototype.pause guard neutralizer active`, pauseGuardActive);
 
-    // Test 3.4: M3U8 Stream sniffer & bridge
-    window.fetch("https://storage.streamc.xyz/hls/master.m3u8");
-    const posted = getPosted();
-    const snifferPassed = Boolean(posted && posted.type === "RO_STREAM_FOUND" && posted.streamUrl.includes(".m3u8"));
-    report(`${file}: M3U8 Stream Sniffer hooked fetch & posted to parent`, snifferPassed);
-
+    // Không gửi URL có thể chứa chữ ký cho trang nhúng không được phép.
+    const media = "https://media.example.org/test.m3u8?signature=TEST_ONLY";
+    for (const referrer of ["", "https://rophim1.vip.example.org/", "http://rophim1.vip/", "https://rophim1.vip:444/"]) {
+      document.referrer = referrer;
+      window.fetch(media);
+      if (getPosted()) throw new Error("Rò rỉ URL tới nguồn không tin cậy");
+    }
+    const host = code.match(/^\/\/ @match\s+\*:\/\/([^/]+)/m)[1].replace(/^\*\./, "www.");
+    document.referrer = "https://" + host + "/";
+    window.fetch(media);
+    const sent = getPosted();
+    report(`${file}: Chỉ gửi đến đúng nguồn HTTPS`, Boolean(sent && sent.target === "https://" + host &&
+      sent.data.type === "RO_STREAM_FOUND" && sent.data.streamUrl === media));
+
     // Test 3.5: Player remote command handling (SKIP_INTRO, SEEK, VOLUME, SPEED, HDR, FULLSCREEN, SEEK_PERCENT)
     let commandPassed = true;
     mockVideo.duration = 1000;

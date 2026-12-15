@@ -1,7 +1,7 @@
-# 🎬 Bypass WebFilm — Cinema Pro Suite (Ultimate Edition v5.0)
+# 🎬 Bypass WebFilm — Cinema Pro Suite (Ultimate Edition v5.0.1)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-5.0.0_Apex-10b981?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Version 5.0" />
+  <img src="https://img.shields.io/badge/Version-5.0.1_Apex-10b981?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Version 5.0.1" />
   <img src="https://img.shields.io/badge/Supported_Sites-68+_Websites-3b82f6?style=for-the-badge&logo=firefox-browser&logoColor=white" alt="Supported Sites" />
   <img src="https://img.shields.io/badge/Test_Assertions-1407_Passed-8b5cf6?style=for-the-badge&logo=mocha&logoColor=white" alt="Tests Passed" />
   <img src="https://img.shields.io/badge/Health_Score-100.0%25-emerald?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Health Score" />
@@ -102,7 +102,7 @@ bypass-webfilm/
 
 ## 📊 Bảng So Sánh Tính Năng (Feature Matrix)
 
-| Tiêu Chí & Trải Nghiệm | ❌ Khi Chưa Cài Script | 👑 Cinema Pro Suite v5.0 |
+| Tiêu Chí & Trải Nghiệm | ❌ Khi Chưa Cài Script | 👑 Cinema Pro Suite v5.0.1 |
 | :--- | :--- | :--- |
 | **Quảng cáo đầu phim (Pre-roll Ads)** | Ép xem 15s - 60s, không thể bỏ qua | ⚡ **Tua sạch 0s ngay lập tức**, tự động click nút Skip |
 | **Banner, Catfish, Popup cá độ** | Nhấp nháy 4 góc, che phụ đề, bẫy click | 🛡️ **Diệt sạch 100%**, triệt tiêu toàn bộ mã bẫy popup |
@@ -330,3 +330,7 @@ node run_audit.js
 <p align="center">
   Được phát triển với tình yêu mãnh liệt dành cho điện ảnh và mã nguồn mở. 🎬✨
 </p>
+
+### Quyền riêng tư từ bản 5.0.1
+
+Tập lệnh dừng ba lần dò định kỳ khi thẻ bị ẩn. URL phát video không còn được in ra bảng điều khiển. Khung nhúng chỉ được chuyển URL cho nguồn HTTPS đã khai báo khi xác định được trang giới thiệu. Nếu trình duyệt ẩn nguồn giới thiệu, tính năng chuyển URL từ khung nhúng sẽ không hoạt động. Không chia sẻ liên kết phát có chữ ký hoặc nhật ký duyệt web.

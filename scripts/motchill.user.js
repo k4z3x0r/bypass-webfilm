@@ -4,7 +4,7 @@
 
 // @namespace    http://tampermonkey.net/
 
-// @version      5.0
+// @version      5.0.1
 
 // @description  Chặn 100% quảng cáo Motchill + Vô hiệu hóa Stream Guard + Bắt link M3U8 PotPlayer/VLC + Skip Intro 85s + Anime OLED HDR
 
@@ -67,11 +67,11 @@
 
 // @icon         https://rophim1.vip/apple-icon.png
 
-// @homepageURL  https://github.com/ekaznyra/bypass-webfilm
+// @homepageURL  https://github.com/k4z3x0r/bypass-webfilm
 
-// @downloadURL  https://raw.githubusercontent.com/ekaznyra/bypass-webfilm/main/scripts/motchill.user.js
+// @downloadURL  https://raw.githubusercontent.com/k4z3x0r/bypass-webfilm/main/scripts/motchill.user.js
 
-// @updateURL    https://raw.githubusercontent.com/ekaznyra/bypass-webfilm/main/scripts/motchill.user.js
+// @updateURL    https://raw.githubusercontent.com/k4z3x0r/bypass-webfilm/main/scripts/motchill.user.js
 
 // ==/UserScript==
 
@@ -218,6 +218,7 @@
     // Auto-skip video pre-roll ad in player iframe
 
     setInterval(() => {
+      if (document.hidden) return;
 
       const video = document.querySelector("video");
 
@@ -283,7 +284,13 @@
 
         try {
 
-          window.parent.postMessage({ type: "RO_STREAM_FOUND", streamUrl: url }, "*");
+          if (!document.referrer || window.parent === window) return;
+          const parentUrl = new URL(document.referrer);
+          const allowedParents = ["*.phimmotchill.online","*.motchill.online","*.motchilltv.org","*.motchilltv.com","*.phimmotchill.com","*.phimmotchill.run","*.phimmotchill.me","*.motchill.moe","*.motchilli.com","*.motchilli.vip","*.motchill.in"];
+          if (parentUrl.protocol !== "https:" || parentUrl.port || !allowedParents.some(pattern =>
+            pattern.startsWith("*.") ? parentUrl.hostname === pattern.slice(2) ||
+              parentUrl.hostname.endsWith(pattern.slice(1)) : parentUrl.hostname === pattern)) return;
+          window.parent.postMessage({ type: "RO_STREAM_FOUND", streamUrl: url }, parentUrl.origin);
 
         } catch (e) {}
 
@@ -296,6 +303,7 @@
     // Sniff DOM video element src
 
     setInterval(() => {
+      if (document.hidden) return;
 
       const v = document.querySelector("video");
 
@@ -581,8 +589,6 @@
 
         if (!isSafe) {
 
-          console.log("[Cinema Pro] Đã chặn popup quảng cáo:", url);
-
           return null;
 
         }
@@ -642,8 +648,6 @@
     } else if (event.data && event.data.type === "RO_STREAM_FOUND") {
 
       capturedStreamUrl = event.data.streamUrl;
-
-      console.log("%c🎬 [Cinema Pro Sniffer] Stream luồng:", "color: #51f085;", capturedStreamUrl);
 
       const btn = document.getElementById("ro-potplayer-btn");
 
@@ -754,6 +758,7 @@
   // Sniff video tag in top window
 
   setInterval(() => {
+    if (document.hidden) return;
 
     const v = document.querySelector("video");
 
@@ -1399,7 +1404,7 @@
 
           <span>🎬 Motchill VIP & Cinema Pro Suite</span>
 
-          <span style="font-size: 11px; opacity: 0.7;">v5.0</span>
+          <span style="font-size: 11px; opacity: 0.7;">v5.0.1</span>
 
         </div>
 

@@ -141,6 +141,7 @@
     // Auto-skip video pre-roll ad in player iframe
 
     setInterval(() => {
+      if (document.hidden) return;
 
       const video = document.querySelector("video");
 
@@ -206,7 +207,13 @@
 
         try {
 
-          window.parent.postMessage({ type: "RO_STREAM_FOUND", streamUrl: url }, "*");
+          if (!document.referrer || window.parent === window) return;
+          const parentUrl = new URL(document.referrer);
+          const allowedParents = ["rophim1.vip","www.rophim1.vip","rophim1.cc","www.rophim1.cc","rophim1.co","www.rophim1.co","rophimx.net","www.rophimx.net","rophim.ws","www.rophim.ws","rophim.li","www.rophim.li","rophim.me","www.rophim.me","rophim.mx","www.rophim.mx","*.phimmotchill.online","*.motchill.online","*.motchilltv.org","*.motchilltv.com","*.phimmotchill.com","*.phimmotchill.run","*.phimmotchill.me","*.motchill.moe","*.motchilli.com","*.motchilli.vip","*.motchill.in","*.nangcuc.tv","*.nangcuc.net","*.nangcuc.cc","*.nangcuctv.cc","*.nangcuctv.site","*.nangcucphim.ws","*.animevietsub.moe","*.animevietsub.link","*.animevietsub.global","*.animevietsub.net","*.animevietsub.online","*.animevietsub.tv","*.subnhanh.org","*.subnhanh.com","*.subnhanh.vip","*.subnhanh.online","*.subnhanh.site","*.subnhanh.tv","*.subnhanh.top","*.phimmoiyyy.net","*.phimmoichill.net","*.phimmoichill.tv","*.phimmoichilla.net","*.phimmoii.org","*.phimmoi.net","*.phimmoiz.net","*.phimmoivn.net","*.phimmoito.net","*.phimmoichill.com","*.hoathinh3d.biz","*.hoathinh3d.com","*.hoathinh3d.site","*.hoathinh3d.vip","*.hoathinh3d.org","*.hoathinh3d.tv","*.hh3d.tv","*.hoathinh3d.pro","*.dongphim.net","*.dongphym.net","*.dongphim.cc","*.dongphym.org","*.dongphim.tv","*.dongphim.me","*.dongphim.vip","*.tvhay.site","*.tvhay.org","*.tvhay.co","*.tvhay.cc","*.tvhay.tv","*.tvhay.live","*.tvhay.club","*.animehay.tv","*.animehay.live","*.animehay.site","*.animehay.io","*.animehay.club","*.animehay.pro","*.vuighe.net","*.vuighe3.com","*.vuighe.com","*.bilutv.live","*.bilutva.com","*.bilutv.link","*.bilutv.net","*.bilutv.pro","*.bilutv.top","*.bilutv.org","*.bilutv.in","*.phim1080z.org","*.phim1080.net","*.phim1080.me","*.phim1080.vip","*.phim1080.org","*.phim1080.in","*.xemphim.tv","*.xemphim.in","*.xemphim.club","*.xemphim.fun","*.xemphim.vip","*.xemphim.org","*.xemphim.click","*.anime47.net","*.anime47.com","*.anime47.tv","*.anime47.top","*.anime47.org","*.ophim.cc","*.ophim.live","*.kkphim.com","*.ophim1.com","*.ophim.org","*.biphim.net","*.biphim.co","*.phimchill.tv","*.phimchill.net","*.donghuatv.com","*.donghua.tv","*.donghuatv.net","*.donghuatv.top","*.motphim.to","*.motphimtv.me","*.motphimtv.top","*.motphim.net","*.mephimtv.com","*.mephim.net","*.mephim.tv","*.ghienphim.net","*.ghienphim.tv","*.ghienphim.org","*.fullphim.net","*.fullphim.tv","*.fullphim.org","*.phimhay.co","*.phimhay.net","*.phimhay.tv","*.animetvn.com","*.animetvn.tv","*.animetvn.net","*.hhkungfu.tv","*.hhkungfu.com","*.hhkungfu.net","*.hhpanda.com","*.hhpanda.tv","*.vietsubtv.org","*.vietsubtv.com","*.vietsubtv.net","*.phim247.tv","*.phim247.vip","*.phimhd.com","*.phimhd.tv","*.phimbathu.com","*.phimbathu.net","*.phimvang.com","*.phimvang.tv","*.banhtv.net","*.banhtv.cc","*.hdonline.co","*.hdonline.tv","*.chillhay.com","*.chillhay.tv","*.xemphimplus.net","*.topsub.org","*.topsub.net","*.topsub.tv","*.topsub.site","*.ssphim.net","*.ssphim.tv","*.ssphim.org","*.ssphim.cc","*.phimchill.org","*.phimchilla.tv","*.phimchilli.net","*.luotphim.net","*.luotphim.tv","*.luotphim.cc","*.luotphim.org","*.luotphim.com","*.phimnhanh.tv","*.phimnhanh.net","*.phimnhanh.io","*.phimnhanhtv.net","*.phimnhanh.org","*.hayghe.tv","*.hayghe.net","*.hayghe.org","*.hayghetv.com","*.hayghe.cc","*.phimko.net","*.phimko.com","*.phimko.tv","*.phimko.org","*.cuongphim.com","*.cuongphim.net","*.cuongphim.tv","*.cuongphim.org","*.bongngo.tv","*.bongngo.net","*.bongngotv.com","*.bongngo.org","*.khoanime.tv","*.khoanime.net","*.khoanime.com","*.khoanime.org","*.animemoi.com","*.animemoi.net","*.animemoi.tv","*.animemoi.org","*.animechill.net","*.animechill.tv","*.animechill.org","*.animechill.cc","*.vietanime.net","*.vietanime.tv","*.vietanime.org","*.vietanime.com","*.xomphim.tv","*.xomphim.net","*.xomphim.com","*.xomphim.org","*.phimbom.tv","*.phimbom.net","*.phimbom.org","*.phimbom.cc","*.tvzing.net","*.tvzing.tv","*.zingtv.com","*.zingtv.net","*.phimchieurap.tv","*.phimchieurap.net","*.phimchieurap.org","*.phimchieurap.vip","*.fimfast.com","*.fimfast.tv","*.fimfast.net","*.fimfast.org","*.hdviet.com","movies.hdviet.com","*.hdviet.net","*.hdviet.tv","*.phimplay.net","*.phimplay.tv","*.phimplay.org","*.phimplay.com","*.phimgi.net","*.phimgi.tv","*.phimgi.cc","*.phimgi.com","*.kphim.tv","*.kphim.net","*.kphim.co","*.kphim.org","*.animez.tv","*.animez.net","*.animez.org","*.animez.com","*.phimhub.tv","*.phimhub.net","*.phimhub.org","*.phimhub.co","*.phimvietsub.org","*.phimvietsub.net","*.phimvietsub.tv","*.phimvietsub.com","*.motanime.tv","*.motanime.net","*.motanime.org","*.motanime.com","*.kuroanime.net","*.kuroanime.tv","*.kuroanime.com","*.kuroanime.org","*.ghienanime.net","*.ghienanime.tv","*.ghienanime.com","*.ghienanime.org","*.wibu.tv","*.wibuvn.net","*.wibuvn.com","*.wibuvn.org","*.daudau.tv","*.daudauphim.com","*.daudauphim.net","*.daudauphim.org","*.phimbo.net","*.phimbo.tv","*.phimbo.org","*.phimbo.com","*.phimle.tv","*.phimle.net","*.phimle.org","*.phimle.com","*.bilibili.tv","*.bilibili.com","*.bstarstatic.com"];
+          if (parentUrl.protocol !== "https:" || parentUrl.port || !allowedParents.some(pattern =>
+            pattern.startsWith("*.") ? parentUrl.hostname === pattern.slice(2) ||
+              parentUrl.hostname.endsWith(pattern.slice(1)) : parentUrl.hostname === pattern)) return;
+          window.parent.postMessage({ type: "RO_STREAM_FOUND", streamUrl: url }, parentUrl.origin);
 
         } catch (e) {}
 
@@ -219,6 +226,7 @@
     // Sniff DOM video element src
 
     setInterval(() => {
+      if (document.hidden) return;
 
       const v = document.querySelector("video");
 
@@ -504,8 +512,6 @@
 
         if (!isSafe) {
 
-          console.log("[Cinema Pro] Đã chặn popup quảng cáo:", url);
-
           return null;
 
         }
@@ -565,8 +571,6 @@
     } else if (event.data && event.data.type === "RO_STREAM_FOUND") {
 
       capturedStreamUrl = event.data.streamUrl;
-
-      console.log("%c🎬 [Cinema Pro Sniffer] Stream luồng:", "color: #51f085;", capturedStreamUrl);
 
       const btn = document.getElementById("ro-potplayer-btn");
 
@@ -677,6 +681,7 @@
   // Sniff video tag in top window
 
   setInterval(() => {
+    if (document.hidden) return;
 
     const v = document.querySelector("video");
 
@@ -1356,7 +1361,7 @@
 
           <span>🎬 Cinema Pro (All-In-One)</span>
 
-          <span style="font-size: 11px; opacity: 0.7;">v5.0</span>
+          <span style="font-size: 11px; opacity: 0.7;">v5.0.1</span>
 
         </div>
 
