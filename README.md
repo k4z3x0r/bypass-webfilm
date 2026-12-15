@@ -307,7 +307,7 @@ Các phím tắt hoạt động đồng nhất trên mọi trình phát và mọ
 
 ## 🧪 Hệ Thống Kiểm Định Chất Lượng Tự Động (Automated Verification)
 
-Mỗi bản build của dự án được kiểm tra nghiêm ngặt qua bộ kiểm thử tự động [`run_audit.js`](file:///run_audit.js) với **hơn 1,407 Assertions** trong môi trường cô lập Node.js VM:
+Mỗi bản build của dự án được kiểm tra nghiêm ngặt qua bộ kiểm thử tự động [`run_audit.js`](./run_audit.js) với **hơn 1,407 Assertions** trong môi trường cô lập Node.js VM:
 - **Phase 1: Metadata & Syntax Inspection** (70 Userscripts + `src/core.js`): Kiểm tra cú pháp ES2022, author, link download/update GitHub Raw, flags `@allFrames` và `@run-at`.
 - **Phase 2: Top Window DOM & 13 VIP Hub Control Buttons** (70 files): Giả lập DOM top-window, xác thực 13 nút bấm chức năng (PotPlayer, VLC, Copy, M3U, Skip Intro, PiP, Fullscreen, HDR, Theater, Volume Up/Down, Speed Up/Down), bẫy click ad popup, bảo vệ probe localStorage, bắt luồng và 18 phím tắt Pro.
 - **Phase 3: Iframe Player Embed & Stream Guard Defusal** (70 files): Kiểm thử sandbox nhúng player, defuse `streamGuard.isBlocked()`, tự động tua quảng cáo pre-roll & click `.jw-skip`, vô hiệu hóa `HTMLMediaElement.prototype.pause` do adblock gây ra, và truyền lệnh điều khiển từ xa.
