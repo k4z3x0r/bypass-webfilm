@@ -735,7 +735,7 @@ console.log("\n📖 PHASE 5: README.md 1-Click Install Links & Documentation Syn
 const readmeContent = fs.readFileSync("README.md", "utf8");
 scriptFiles.forEach(file => {
   if (file === "tampermonkey.user.js") return; // legacy alias
-  const rawLink = `https://raw.githubusercontent.com/ekaznyra/bypass-webfilm/main/scripts/${file}`;
+  const rawLink = `https://raw.githubusercontent.com/k4z3x0r/bypass-webfilm/main/scripts/${file}`;
   const inReadme = readmeContent.includes(rawLink);
   report(`README.md: Contains 1-Click Install Link for ${file}`, inReadme, `Missing link: ${rawLink}`);
 });

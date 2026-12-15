@@ -23,3 +23,8 @@ jobs:
           node-version: "22"
       - name: Run Full Verification Harness
         run: node run_audit.js
+      - name: Kiểm tra phiên bản và liên kết tài liệu
+        run: python3 .github/check_docs.py
+      - name: So sánh nội dung đã công bố
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python3 .github/check_docs.py --online
